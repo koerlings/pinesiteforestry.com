@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinesite, LLC</title>
+<style>
+:root { color-scheme: light dark; --bg: #fff; --fg: #1c1c1a; --soft: #6b6b66; }
+@media (prefers-color-scheme: dark) { :root { --bg: #141413; --fg: #ecece8; --soft: #9a9a94; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 1rem/1.7 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+main { min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; }
+h1, section { grid-area: 1 / 1; place-self: center; transition: opacity .4s, visibility .4s; }
+h1 { margin: 0; padding: 0 1.5rem; font-size: clamp(1.9rem, 6vw, 2.75rem); font-weight: normal; letter-spacing: .02em; }
+section { width: min(24rem, 100%); height: 0; overflow: hidden; padding: 0 1.5rem; opacity: 0; visibility: hidden; }
+section p { margin: 0 0 1.2rem; }
+section .note { color: var(--soft); font-size: .85rem; }
+nav { grid-row: 2; padding: 1.5rem; text-align: center; font-size: .9rem; }
+a { color: inherit; text-decoration-color: var(--soft); text-decoration-thickness: 1px; text-underline-offset: .25em; }
+nav a { display: inline-block; padding: .5rem 1rem; color: var(--soft); text-decoration: none; }
+nav a:hover { color: var(--fg); }
+.back { display: none; }
+main:has(:target) h1 { opacity: 0; visibility: hidden; }
+main:has(:target) section { height: auto; padding: 3rem 1.5rem 1rem; opacity: 1; visibility: visible; }
+main:has(:target) .open { display: none; }
+main:has(:target) .back { display: inline-block; }
+@media (prefers-reduced-motion: reduce) { h1, section { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Pinesite, LLC</h1>
+<section id="contact" aria-label="Contact">
+<p>Pinesite, LLC<br>PO Box 1447<br>Waycross, GA 31502<br>USA</p>
+<p><a href="mailto:office@pinesiteforestry.com">office@pinesiteforestry.com</a></p>
+</section>
+<nav><a class="open" href="#contact">Contact</a><a class="back" href="#">Back</a></nav>
+</main>
+</body>
+</html>
